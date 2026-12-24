@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Clinic.Windows.AppointmentEditWindow"
+        Title="Appointment"
+        Width="380" Height="440"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="*,Auto,Auto" Margin="16" RowSpacing="8">
+    <ScrollViewer Grid.Row="0">
+      <StackPanel Spacing="8">
+        <TextBlock Text="DoctorId" />
+        <ComboBox x:Name="DoctorIdBox" DisplayMemberBinding="{Binding FullName}" HorizontalAlignment="Stretch" />
+        <TextBlock Text="PatientId" />
+        <ComboBox x:Name="PatientIdBox" DisplayMemberBinding="{Binding FullName}" HorizontalAlignment="Stretch" />
+        <TextBlock Text="VisitDate" />
+        <TextBox x:Name="VisitDateBox" />
+        <TextBlock Text="Price" />
+        <TextBox x:Name="PriceBox" />
+        <TextBlock Text="Status" />
+        <TextBox x:Name="StatusBox" />
+      </StackPanel>
+    </ScrollViewer>
+    <TextBlock Grid.Row="1" x:Name="ErrorText" Foreground="Red" TextWrapping="Wrap" />
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="Отмена" Click="OnCancelClick" />
+      <Button Content="Сохранить" Click="OnSaveClick" />
+    </StackPanel>
+  </Grid>
+</Window>

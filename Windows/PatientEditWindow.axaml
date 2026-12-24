@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Clinic.Windows.PatientEditWindow"
+        Title="Patient"
+        Width="380" Height="440"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="*,Auto,Auto" Margin="16" RowSpacing="8">
+    <ScrollViewer Grid.Row="0">
+      <StackPanel Spacing="8">
+        <TextBlock Text="FullName" />
+        <TextBox x:Name="FullNameBox" />
+        <TextBlock Text="Phone" />
+        <TextBox x:Name="PhoneBox" />
+        <TextBlock Text="BirthDate" />
+        <TextBox x:Name="BirthDateBox" />
+      </StackPanel>
+    </ScrollViewer>
+    <TextBlock Grid.Row="1" x:Name="ErrorText" Foreground="Red" TextWrapping="Wrap" />
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="Отмена" Click="OnCancelClick" />
+      <Button Content="Сохранить" Click="OnSaveClick" />
+    </StackPanel>
+  </Grid>
+</Window>

@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Clinic.Windows.PatientWindow"
+        Title="Patients"
+        Width="820" Height="540"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,*" Margin="12" RowSpacing="8">
+    <WrapPanel Grid.Row="0">
+      <TextBox x:Name="SearchBox" Width="180" Margin="0,0,6,6" Watermark="Поиск..." TextChanged="OnSearchChanged" />
+      <ComboBox x:Name="FilterBox" Width="150" Margin="0,0,6,6" SelectionChanged="OnSelectionChanged" />
+      <ComboBox x:Name="SortBox" Width="160" Margin="0,0,6,6" SelectionChanged="OnSelectionChanged">
+        <ComboBoxItem Content="Без сортировки" IsSelected="True" />
+        <ComboBoxItem Content="По возрастанию" />
+        <ComboBoxItem Content="По убыванию" />
+      </ComboBox>
+      <Button Content="Добавить" Margin="0,0,6,6" Click="OnAddClick" />
+      <Button Content="Изменить" Margin="0,0,6,6" Click="OnEditClick" />
+      <Button Content="Удалить" Margin="0,0,6,6" Click="OnDeleteClick" />
+    </WrapPanel>
+
+    <ListBox Grid.Row="1" x:Name="ItemsList">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Spacing="2">
+            <TextBlock Text="{Binding FullName}" FontWeight="Bold" />
+            <TextBlock Text="{Binding Id, StringFormat='{}Id: {0}'}" />
+            <TextBlock Text="{Binding Phone, StringFormat='{}Phone: {0}'}" />
+            <TextBlock Text="{Binding BirthDate, StringFormat='{}BirthDate: {0}'}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </Grid>
+</Window>
