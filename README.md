@@ -1,6 +1,6 @@
 # Clinic (Avalonia + PostgreSQL)
 
-Тестовый проект клиники, сгенерированный пакетом **`Newtoncare.AspNetCore.Json 2.6.0`** поверх моделей EF Core (`Scaffold-DbContext`).
+Тестовый проект клиники, сгенерированный пакетом **`Newtoncare.AspNetCore.Json 2.6.3`** поверх моделей EF Core (`Scaffold-DbContext`).
 
 ## Как перегенерировать под другую БД
 
