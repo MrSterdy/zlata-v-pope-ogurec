@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WarehouseApp.Windows.ProductsWindow"
+        Title="Список товаров"
+        Width="860" Height="560"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="12" RowSpacing="8">
+    <WrapPanel Grid.Row="0">
+      <TextBox x:Name="SearchBox" Width="180" Margin="0,0,6,6" Watermark="Поиск по наименованию..." TextChanged="OnSearchChanged" />
+      <ComboBox x:Name="CategoryBox" Width="170" Margin="0,0,6,6" SelectionChanged="OnSelectionChanged" />
+      <ComboBox x:Name="SortBox" Width="150" Margin="0,0,6,6" SelectionChanged="OnSelectionChanged">
+        <ComboBoxItem Content="Без сортировки" IsSelected="True" />
+        <ComboBoxItem Content="Наименование А → Я" />
+        <ComboBoxItem Content="Наименование Я → А" />
+      </ComboBox>
+      <Button Content="Сбросить" Margin="0,0,6,6" Click="OnResetClick" />
+      <Button Content="Добавить" Margin="0,0,6,6" Click="OnAddClick" />
+      <Button Content="Изменить" Margin="0,0,6,6" Click="OnEditClick" />
+      <Button Content="Удалить" Margin="0,0,0,6" Click="OnDeleteClick" />
+    </WrapPanel>
+
+    <ListBox Grid.Row="1" x:Name="ProductsList">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Spacing="2">
+            <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+            <TextBlock Text="{Binding Id, StringFormat='ID: {0}'}" />
+            <TextBlock Text="{Binding Category.Name, StringFormat='Категория: {0}'}" />
+            <TextBlock Text="{Binding Unit, StringFormat='Ед. измерения: {0}'}" />
+            <TextBlock Text="{Binding MinStock, StringFormat='Минимальный остаток: {0}'}" />
+            <TextBlock Text="{Binding CurrentStock, StringFormat='Текущий остаток: {0}'}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <TextBlock Grid.Row="2" x:Name="StatusText" Foreground="Red" TextWrapping="Wrap" />
+  </Grid>
+</Window>

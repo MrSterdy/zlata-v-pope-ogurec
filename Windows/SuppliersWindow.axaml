@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WarehouseApp.Windows.SuppliersWindow"
+        Title="Поставщики"
+        Width="780" Height="520"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="12" RowSpacing="8">
+    <WrapPanel Grid.Row="0">
+      <TextBox x:Name="SearchBox" Width="220" Margin="0,0,6,6" Watermark="Поиск по наименованию..." TextChanged="OnSearchChanged" />
+      <Button Content="Добавить" Margin="0,0,6,6" Click="OnAddClick" />
+      <Button Content="Изменить" Margin="0,0,6,6" Click="OnEditClick" />
+      <Button Content="Удалить" Margin="0,0,0,6" Click="OnDeleteClick" />
+    </WrapPanel>
+
+    <ListBox Grid.Row="1" x:Name="SuppliersList">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Spacing="2">
+            <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+            <TextBlock Text="{Binding Phone, StringFormat='Телефон: {0}'}" />
+            <TextBlock Text="{Binding Email, StringFormat='Email: {0}'}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <TextBlock Grid.Row="2" x:Name="StatusText" Foreground="Red" TextWrapping="Wrap" />
+  </Grid>
+</Window>

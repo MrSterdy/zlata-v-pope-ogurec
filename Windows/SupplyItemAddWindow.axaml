@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WarehouseApp.Windows.SupplyItemAddWindow"
+        Title="Добавить товар в поставку"
+        Width="360" Height="300"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="*,Auto,Auto" Margin="16" RowSpacing="8">
+    <StackPanel Grid.Row="0" Spacing="8">
+      <TextBlock Text="Товар *" />
+      <ComboBox x:Name="ProductBox" DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch" />
+
+      <TextBlock Text="Количество *" />
+      <TextBox x:Name="QuantityBox" Watermark="10" />
+
+      <TextBlock Text="Цена *" />
+      <TextBox x:Name="PriceBox" Watermark="500" />
+    </StackPanel>
+
+    <TextBlock Grid.Row="1" x:Name="ErrorText" Foreground="Red" TextWrapping="Wrap" />
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="Отмена" Click="OnCancelClick" />
+      <Button Content="Добавить" Click="OnSaveClick" />
+    </StackPanel>
+  </Grid>
+</Window>

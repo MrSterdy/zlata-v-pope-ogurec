@@ -1,13 +1,14 @@
 using System;
 using Avalonia;
 
-namespace Clinic;
+namespace WarehouseApp;
 
 internal static class Program
 {
     [STAThread]
     public static void Main(string[] args)
     {
+        AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 

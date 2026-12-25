@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WarehouseApp.Windows.SupplyEditWindow"
+        Title="Новая поставка"
+        Width="360" Height="320"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="*,Auto,Auto" Margin="16" RowSpacing="8">
+    <StackPanel Grid.Row="0" Spacing="8">
+      <TextBlock Text="Дата поставки (ДД.ММ.ГГГГ) *" />
+      <TextBox x:Name="DateBox" />
+
+      <TextBlock Text="Поставщик *" />
+      <ComboBox x:Name="SupplierBox" DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch" />
+
+      <TextBlock Text="Ответственный сотрудник *" />
+      <ComboBox x:Name="EmployeeBox" DisplayMemberBinding="{Binding FullName}" HorizontalAlignment="Stretch" />
+    </StackPanel>
+
+    <TextBlock Grid.Row="1" x:Name="ErrorText" Foreground="Red" TextWrapping="Wrap" />
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="Отмена" Click="OnCancelClick" />
+      <Button Content="Сохранить" Click="OnSaveClick" />
+    </StackPanel>
+  </Grid>
+</Window>

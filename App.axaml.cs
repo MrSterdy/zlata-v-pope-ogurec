@@ -1,9 +1,8 @@
-using System;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 
-namespace Clinic;
+namespace WarehouseApp;
 
 public partial class App : Application
 {
@@ -11,10 +10,8 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
-
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-            desktop.MainWindow = new LoginWindow();
+            desktop.MainWindow = new MainWindow();
 
         base.OnFrameworkInitializationCompleted();
     }

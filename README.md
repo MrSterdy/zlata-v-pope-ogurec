@@ -1,20 +1,16 @@
-# Clinic (Avalonia + PostgreSQL)
+# Система складского учёта (Avalonia UI + PostgreSQL)
 
-Тестовый проект клиники, сгенерированный пакетом **`Newtoncare.AspNetCore.Json 2.6.3`** поверх моделей EF Core (`Scaffold-DbContext`).
+Клиентское приложение по `Задание_ver2`:
 
-## Как перегенерировать под другую БД
+- **Товары** (`ProductsWindow` + `ProductEditWindow`): ID, наименование, категория, ед. измерения, минимальный и текущий остаток; поиск в реальном времени, фильтрация по категории, сброс фильтров, совместная работа поиска и фильтра, сортировка по наименованию (А→Я / Я→А), CRUD с обработкой ошибок удаления.
+- **Склады и зоны хранения** (`WarehousesWindow`): список складов (ID, наименование, адрес) и зоны хранения выбранного склада.
+- **Поставщики** (`SuppliersWindow` + `SupplierEditWindow`): наименование, телефон, email; поиск по наименованию в реальном времени, добавление, редактирование, удаление с обработкой связанных данных.
+- **Поставки** (`SuppliesWindow` + `SupplyEditWindow` + `SupplyItemAddWindow`): дата, поставщик, ответственный сотрудник; добавление и удаление поставки, просмотр состава поставки, добавление товара в поставку с количеством и ценой.
 
-1. Обновите модели через `Scaffold-DbContext`:
-   ```powershell
-   Scaffold-DbContext "Host=localhost;Port=5432;Database=clinic_db;Username=postgres;Password=postgres" Npgsql.EntityFrameworkCore.PostgreSQL -OutputDir Models -Context AppDbContext -Force
+## Запуск
+
+1. Создайте БД `warehouse` в PostgreSQL и выполните скрипты из папки `sql/` (`warehouse.sql`, затем `data.sql`) — либо поправьте строку подключения в `Models/AppDbContext.cs`.
+2. Запустите приложение:
+   ```bash
+   dotnet run
    ```
-2. Перегенерируйте окна:
-   - В Visual Studio (Package Manager Console):
-     ```powershell
-     Scaffold-Project
-     ```
-   - Или в терминале:
-     ```bash
-     dotnet build -t:Scaffold
-     ```
-3. Запустите проект (`F5` или `dotnet run`).

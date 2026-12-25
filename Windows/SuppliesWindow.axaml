@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WarehouseApp.Windows.SuppliesWindow"
+        Title="Поставки"
+        Width="900" Height="560"
+        WindowStartupLocation="CenterOwner">
+  <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,*,Auto" Margin="12" ColumnSpacing="12" RowSpacing="8">
+    <WrapPanel Grid.Row="0" Grid.Column="0">
+      <Button Content="Добавить поставку" Margin="0,0,6,6" Click="OnAddSupplyClick" />
+      <Button Content="Удалить поставку" Margin="0,0,0,6" Click="OnDeleteSupplyClick" />
+    </WrapPanel>
+
+    <WrapPanel Grid.Row="0" Grid.Column="1">
+      <TextBlock Text="Состав поставки" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,6" />
+      <Button Content="Добавить товар" Margin="0,0,0,6" Click="OnAddItemClick" />
+    </WrapPanel>
+
+    <ListBox Grid.Row="1" Grid.Column="0" x:Name="SuppliesList" SelectionChanged="OnSupplySelected">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Spacing="2">
+            <TextBlock Text="{Binding SupplyDate, StringFormat='Дата: {0:dd.MM.yyyy}'}" FontWeight="Bold" />
+            <TextBlock Text="{Binding Supplier.Name, StringFormat='Поставщик: {0}'}" />
+            <TextBlock Text="{Binding Employee.FullName, StringFormat='Ответственный: {0}'}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <ListBox Grid.Row="1" Grid.Column="1" x:Name="ItemsList">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Spacing="2">
+            <TextBlock Text="{Binding Product.Name}" FontWeight="Bold" />
+            <TextBlock Text="{Binding Quantity, StringFormat='Количество: {0}'}" />
+            <TextBlock Text="{Binding Price, StringFormat='Цена: {0:N2} ₽'}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <TextBlock Grid.Row="2" Grid.ColumnSpan="2" x:Name="StatusText" Foreground="Red" TextWrapping="Wrap" />
+  </Grid>
+</Window>

@@ -1,25 +1,31 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="Clinic.Windows.AppointmentEditWindow"
-        Title="Appointment"
+        x:Class="WarehouseApp.Windows.ProductEditWindow"
+        Title="Товар"
         Width="380" Height="440"
         WindowStartupLocation="CenterOwner">
   <Grid RowDefinitions="*,Auto,Auto" Margin="16" RowSpacing="8">
     <ScrollViewer Grid.Row="0">
       <StackPanel Spacing="8">
-        <TextBlock Text="DoctorId" />
-        <ComboBox x:Name="DoctorIdBox" DisplayMemberBinding="{Binding FullName}" HorizontalAlignment="Stretch" />
-        <TextBlock Text="PatientId" />
-        <ComboBox x:Name="PatientIdBox" DisplayMemberBinding="{Binding FullName}" HorizontalAlignment="Stretch" />
-        <TextBlock Text="VisitDate" />
-        <TextBox x:Name="VisitDateBox" />
-        <TextBlock Text="Price" />
-        <TextBox x:Name="PriceBox" />
-        <TextBlock Text="Status" />
-        <TextBox x:Name="StatusBox" />
+        <TextBlock Text="Наименование *" />
+        <TextBox x:Name="NameBox" />
+
+        <TextBlock Text="Категория *" />
+        <ComboBox x:Name="CategoryBox" DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch" />
+
+        <TextBlock Text="Единица измерения *" />
+        <TextBox x:Name="UnitBox" Watermark="шт, кг, л..." />
+
+        <TextBlock Text="Минимальный остаток *" />
+        <TextBox x:Name="MinStockBox" />
+
+        <TextBlock Text="Текущий остаток *" />
+        <TextBox x:Name="CurrentStockBox" />
       </StackPanel>
     </ScrollViewer>
+
     <TextBlock Grid.Row="1" x:Name="ErrorText" Foreground="Red" TextWrapping="Wrap" />
+
     <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
       <Button Content="Отмена" Click="OnCancelClick" />
       <Button Content="Сохранить" Click="OnSaveClick" />

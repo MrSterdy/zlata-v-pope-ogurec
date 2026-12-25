@@ -1,19 +1,23 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="Clinic.Windows.DoctorEditWindow"
-        Title="Doctor"
-        Width="380" Height="440"
+        x:Class="WarehouseApp.Windows.SupplierEditWindow"
+        Title="Поставщик"
+        Width="360" Height="320"
         WindowStartupLocation="CenterOwner">
   <Grid RowDefinitions="*,Auto,Auto" Margin="16" RowSpacing="8">
-    <ScrollViewer Grid.Row="0">
-      <StackPanel Spacing="8">
-        <TextBlock Text="FullName" />
-        <TextBox x:Name="FullNameBox" />
-        <TextBlock Text="Specialty" />
-        <TextBox x:Name="SpecialtyBox" />
-      </StackPanel>
-    </ScrollViewer>
+    <StackPanel Grid.Row="0" Spacing="8">
+      <TextBlock Text="Наименование *" />
+      <TextBox x:Name="NameBox" />
+
+      <TextBlock Text="Телефон *" />
+      <TextBox x:Name="PhoneBox" />
+
+      <TextBlock Text="Электронная почта *" />
+      <TextBox x:Name="EmailBox" />
+    </StackPanel>
+
     <TextBlock Grid.Row="1" x:Name="ErrorText" Foreground="Red" TextWrapping="Wrap" />
+
     <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
       <Button Content="Отмена" Click="OnCancelClick" />
       <Button Content="Сохранить" Click="OnSaveClick" />
